@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - HealthMate</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top navigation bar -->
+  <nav class="navbar">
+    <span class="logo small">HealthMate</span>
+    <div class="nav-right">
+      <span id="welcome" class="welcome"></span>
+      <button id="logout-btn" class="btn btn-secondary small-btn">Logout</button>
+    </div>
+  </nav>
+
+  <main class="dashboard">
+    <!-- Upload section -->
+    <section class="panel">
+      <h2>Upload Report</h2>
+      <p class="hint">Supported files: PNG, JPG, JPEG (max 5 MB).</p>
+
+      <form id="upload-form">
+        <input type="file" id="file-input" accept=".png,.jpg,.jpeg" required />
+        <button type="submit" class="btn btn-primary">Upload &amp; Process</button>
+      </form>
+
+      <p id="upload-message" class="message"></p>
+
+      <!-- The most recent processed result is shown here -->
+      <div id="result" class="result hidden">
+        <h3>Processed Result</h3>
+        <p><strong>Filename:</strong> <span id="result-filename"></span></p>
+
+        <h4>Extracted Text</h4>
+        <pre id="result-text" class="text-block"></pre>
+
+        <h4>Structured Summary</h4>
+        <pre id="result-summary" class="text-block"></pre>
+      </div>
+    </section>
+
+    <!-- Report history section -->
+    <section class="panel">
+      <h2>Previous Reports</h2>
+      <div id="reports-list" class="reports-list">
+        <p class="hint">Loading reports...</p>
+      </div>
+    </section>
+
+    <p class="disclaimer-text">
+      HealthMate provides document processing and informational summaries only.
+      It does not provide medical diagnosis or treatment advice.
+    </p>
+  </main>
+
+  <!-- Simple modal for viewing a single report in full -->
+  <div id="report-modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="modal-close" class="modal-close">&times;</button>
+      <h3 id="modal-filename"></h3>
+      <p><strong>Uploaded:</strong> <span id="modal-date"></span></p>
+      <h4>Extracted Text</h4>
+      <pre id="modal-text" class="text-block"></pre>
+      <h4>Structured Summary</h4>
+      <pre id="modal-summary" class="text-block"></pre>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Set up the dashboard once the page is ready.
+    initDashboard();
+  </script>
+</body>
+</html>
